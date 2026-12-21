@@ -1,4 +1,4 @@
-const CACHE = "luces-v1";
+const CACHE = "luces-v2";
 const ARCHIVOS = ["./", "./index.html", "./app.js", "./manifest.webmanifest", "./simbolo.svg", "./manrope.woff2", "./icono-192.png", "./icono-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
