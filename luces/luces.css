@@ -98,7 +98,7 @@ main {
   box-shadow: var(--sombra);
 }
 .redondo svg { width: 24px; height: 24px; }
-.lista { display: grid; gap: var(--separacion); }
+.lista { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--separacion); }
 .tarjeta {
   --aire: clamp(15px, 4.5vw, 22px);
   display: flex; flex-direction: column; align-items: flex-start;
@@ -126,9 +126,9 @@ main {
 .escena::before {
   content: ""; position: absolute;
   width: 100%; height: 202%; top: 0;
-  background: url(./estancias.webp) center center/cover no-repeat;
+  background: url(./estancias.webp) 74% center/cover no-repeat;
 }
-[data-zona="salon"] .escena::before { top: auto; bottom: 0; }
+[data-zona="salon"] .escena::before { top: auto; bottom: 0; background-position: 91% center; }
 .tarjeta::before {
   z-index: -2;
   background: linear-gradient(180deg, #0d0e180d, transparent 38%, transparent 54%, #0c0a1561 76%, #070813cb),
