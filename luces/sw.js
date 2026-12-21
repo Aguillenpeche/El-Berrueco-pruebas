@@ -1,8 +1,8 @@
-const CACHE = "luces-v5";
+const CACHE = "luces-v6";
 const ARCHIVOS = [
-  "./", "./index.html", "./app.js?v=4", "./luces.css?v=5", "./estancias.webp",
-  "./manifest.webmanifest", "./simbolo.svg", "./manrope.woff2",
-  "./icono-192.png", "./icono-512.png", "./icono-maskable.png", "./apple-touch-icon.png"
+  "./", "./index.html", "./app.js?v=4", "./luces.css?v=6", "./estancias.webp",
+  "./manifest.webmanifest?v=6", "./simbolo.svg?v=6", "./manrope.woff2",
+  "./icono-192.png?v=6", "./icono-512.png?v=6", "./icono-maskable.png?v=6", "./apple-touch-icon.png?v=6"
 ];
 const RECURSOS = new Set(ARCHIVOS.map(ruta => new URL(ruta, self.registration.scope).href));
 self.addEventListener("install", evento => {
