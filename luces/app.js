@@ -1,10 +1,7 @@
 "use strict";
 
-const API = "https://api-v3.voicemonkey.io/trigger";
-const LUCES = [
-  { id: "exterior", nombre: "Exterior", objeto: "la luz exterior", on: "luz-on-v5x3k", off: "luz-off-93ugt" },
-  { id: "salon", nombre: "Salón", objeto: "las luces del salón", on: "salon-cd3nk", off: "" },
-];
+const modulo = Casa.modulos.luces;
+const LUCES = modulo.zonas;
 const ACCIONES = ["on", "off"];
 const porId = id => document.getElementById(id);
 const inicio = porId("inicio");
@@ -55,6 +52,7 @@ function pendiente() {
   return null;
 }
 function revisarConexion() {
+  actualizarPanel();
   const falta = pendiente();
   conectar.hidden = !falta;
   if (!falta) return;
@@ -76,8 +74,120 @@ function mostrar(tarjeta, texto, tipo = "") {
   estado.dataset.tipo = tipo;
   estado.textContent = texto;
   if (tipo !== "espera") {
-    delete tarjeta.dataset.efecto;
     if (texto) tiempos.set(tarjeta, setTimeout(() => mostrar(tarjeta, ""), tipo === "error" ? 7400 : 3600));
+  }
+}
+
+const tarjetas = new Map();
+const dialogo = porId("detalle-estado");
+const consultar = porId("consultar");
+const lecturasActivas = () => leer("luces.lecturas") === "1";
+const claveOrden = luz => "luces.ultima." + luz.id;
+const horaLocal = new Intl.DateTimeFormat("es-ES", { hour: "2-digit", minute: "2-digit" });
+const fechaLocal = new Intl.DateTimeFormat("es-ES", { day: "2-digit", month: "2-digit", year: "numeric" });
+const intentos = new Map();
+let datos = {}, abierta, caducidad, consulta, falloLectura = false;
+porId("titulo-modulo").textContent = modulo.titulo;
+
+function ultimaOrden(luz) {
+  try {
+    const orden = JSON.parse(leer(claveOrden(luz)));
+    if (ACCIONES.includes(orden?.accion) && Number.isSafeInteger(orden.instante) &&
+        orden.instante > 0 && orden.instante <= Date.now()) return orden;
+  } catch {}
+  return null;
+}
+function cuando(instante) {
+  const fecha = fechaLocal.format(instante);
+  return (fecha === fechaLocal.format(Date.now()) ? "" : fecha + " · ") + horaLocal.format(instante);
+}
+function guardarOrden(luz, accion, instante) {
+  try {
+    if ((ultimaOrden(luz)?.instante || 0) <= instante) {
+      localStorage.setItem(claveOrden(luz), JSON.stringify({ accion, instante }));
+    }
+    return true;
+  } catch { return false; }
+}
+
+function actualizarPanel() {
+  clearTimeout(caducidad);
+  let vence = Infinity;
+  const activa = lecturasActivas() && !!leer("luces.token");
+  for (const luz of LUCES) {
+    const tarjeta = tarjetas.get(luz.id);
+    const enviando = tarjeta.getAttribute("aria-busy") === "true";
+    const orden = ultimaOrden(luz);
+    const desde = Math.max(orden?.instante || 0, intentos.get(luz.id) || 0);
+    const medida = activa && navigator.onLine && !enviando &&
+      Casa.lectura(luz, datos[luz.variable], desde);
+    let etiqueta = "Estado sin confirmar";
+    let detalle = "Voice Monkey confirma el envío de la orden. La rutina de Alexa no indica cómo ha quedado la luz.";
+    const ultima = orden && (orden.accion === "on" ? "Encender" : "Apagar") + " · " + cuando(orden.instante);
+    if (medida) {
+      tarjeta.dataset.potencia = medida.potencia;
+      vence = Math.min(vence, medida.caduca);
+      etiqueta = luz.estados[medida.potencia] + " · " + cuando(medida.instante);
+      detalle = "Última lectura de la zona a través de Voice Monkey.";
+    } else {
+      delete tarjeta.dataset.potencia;
+      if (!navigator.onLine) detalle = "Sin conexión a internet. No se pueden consultar las luces.";
+      else if (enviando) detalle = "Enviando la orden…";
+      else if (activa) detalle = consulta ? "Consultando…" : falloLectura ?
+        "No se ha podido consultar el estado." : "No se ha recibido ninguna lectura reciente de esta zona.";
+    }
+    const texto = !medida && ultima ? "Última orden · " + ultima : etiqueta;
+    tarjeta.querySelector(".dato").textContent = texto;
+    tarjeta.querySelector(".lectura").setAttribute("aria-label", luz.nombre + ". " + texto + ". Ver detalles");
+    if (abierta === luz) {
+      porId("nombre-zona").textContent = luz.nombre;
+      porId("valor-estado").textContent = etiqueta;
+      porId("origen-estado").textContent = detalle;
+      porId("ultima-orden").textContent = ultima ? "Última orden desde este dispositivo · " + ultima :
+        "No hay órdenes guardadas en este dispositivo.";
+      porId("como-consultar").textContent = "Para comprobarlo en Alexa, abre Dispositivos y selecciona " + luz.objeto + ".";
+      consultar.hidden = !activa;
+      consultar.disabled = !!consulta || enviando || !navigator.onLine;
+      consultar.textContent = consulta ? "Consultando…" : "Actualizar lectura";
+    }
+  }
+  if (Number.isFinite(vence)) caducidad = setTimeout(actualizarPanel, Math.max(1, vence - Date.now()));
+}
+
+function abrirEstado(luz) {
+  abierta = luz;
+  actualizarPanel();
+  dialogo.showModal();
+}
+porId("cerrar-estado").addEventListener("click", () => dialogo.close());
+dialogo.addEventListener("close", () => { abierta = null; });
+consultar.addEventListener("click", consultarPanel);
+
+function limpiarLecturas() {
+  datos = {};
+  consulta = null;
+  falloLectura = false;
+  actualizarPanel();
+}
+async function consultarPanel() {
+  const acceso = leer("luces.token");
+  if (!acceso || !lecturasActivas() || !navigator.onLine || consulta) return;
+  const peticion = consulta = Casa.consultar(acceso, LUCES);
+  falloLectura = false;
+  actualizarPanel();
+  try {
+    const respuesta = await peticion;
+    if (peticion === consulta && leer("luces.token") === acceso) datos = respuesta;
+  } catch {
+    if (peticion === consulta) {
+      datos = {};
+      falloLectura = true;
+    }
+  } finally {
+    if (peticion === consulta) {
+      consulta = null;
+      actualizarPanel();
+    }
   }
 }
 
@@ -92,23 +202,25 @@ async function enviar(luz, accion, tarjeta) {
   if (!navigator.onLine) { mostrar(tarjeta, "Sin conexión a internet.", "error"); return; }
   const encender = accion === "on";
   const botones = tarjeta.querySelectorAll(".accion");
-  botones.forEach(b => { b.disabled = true; });
+  botones.forEach(b => {
+    b.disabled = true;
+    if (b.dataset.accion === accion) b.setAttribute("data-espera", "");
+  });
+  const configuracion = ACCIONES.map(a => monkey(luz, a));
+  const sinCambios = () => acceso === leer("luces.token") && ACCIONES.every((a, i) => configuracion[i] === monkey(luz, a));
   tarjeta.setAttribute("aria-busy", "true");
-  tarjeta.dataset.efecto = accion;
+  const instante = Date.now();
+  intentos.set(luz.id, instante);
+  delete datos[luz.variable];
+  actualizarPanel();
   mostrar(tarjeta, encender ? "Enviando encendido…" : "Enviando apagado…", "espera");
-  const url = new URL(API);
-  url.searchParams.set("token", acceso);
-  url.searchParams.set("device", dispositivo);
-  const controlador = new AbortController();
-  const limite = setTimeout(() => controlador.abort(), 12000);
   try {
-    // Voice Monkey recibe una única orden. Una respuesta HTTP no mide el estado de la bombilla.
-    const r = await fetch(url, {
-      method: "GET", cache: "no-store", credentials: "omit",
-      referrerPolicy: "no-referrer", signal: controlador.signal
-    });
+    const r = await Casa.activar(acceso, dispositivo);
+    if (!sinCambios()) { mostrar(tarjeta, ""); return; }
     if (r.ok) {
-      mostrar(tarjeta, encender ? "Orden de encendido enviada" : "Orden de apagado enviada", "ok");
+      const guardada = guardarOrden(luz, accion, instante);
+      const texto = encender ? "Orden de encendido enviada" : "Orden de apagado enviada";
+      mostrar(tarjeta, guardada ? texto : "Orden enviada. No se pudo guardar.", "ok");
       navigator.vibrate?.(25);
     } else if (r.status === 401 || r.status === 403) {
       mostrar(tarjeta, "Revisa el token en Ajustes.", "error");
@@ -116,12 +228,12 @@ async function enviar(luz, accion, tarjeta) {
       mostrar(tarjeta, "Voice Monkey devolvió un error (" + r.status + ").", "error");
     }
   } catch {
-    // Si el navegador no puede leer la respuesta, repetir la petición podría ejecutar la rutina dos veces.
+    // No reintentar automáticamente. La orden podría haberse recibido.
     mostrar(tarjeta, navigator.onLine ? "No se ha podido confirmar la orden." : "Sin conexión a internet.", "error");
   } finally {
-    clearTimeout(limite);
     tarjeta.removeAttribute("aria-busy");
-    botones.forEach(b => { b.disabled = false; });
+    botones.forEach(b => { b.disabled = false; b.removeAttribute("data-espera"); });
+    actualizarPanel();
   }
 }
 
@@ -136,6 +248,8 @@ for (const luz of LUCES) {
     b.setAttribute("aria-label", b.textContent + " " + luz.objeto);
     b.addEventListener("click", () => enviar(luz, b.dataset.accion, tarjeta));
   });
+  tarjetas.set(luz.id, tarjeta);
+  tarjeta.querySelector(".lectura").addEventListener("click", () => abrirEstado(luz));
   porId("lista").append(tarjeta);
 
   const grupo = porId("configuracion").content.firstElementChild.cloneNode(true);
@@ -159,6 +273,8 @@ function verAjustes(destino) {
   desplazamiento = window.scrollY;
   mostrarToken(false);
   token.value = leer("luces.token") || "";
+  porId("usar-lecturas").checked = lecturasActivas();
+  porId("opciones-lectura").open = false;
   for (const luz of LUCES) for (const a of ACCIONES) porId(campo(luz, a)).value = monkey(luz, a);
   porId("error-guardado").textContent = "";
   porId("aviso").textContent = "";
@@ -211,7 +327,17 @@ porId("cancelar").addEventListener("click", cerrarAjustes);
 porId("form-ajustes").addEventListener("submit", e => {
   e.preventDefault();
   try {
-    localStorage.setItem("luces.token", token.value.trim());
+    const nuevoToken = token.value.trim();
+    const cambioCuenta = nuevoToken !== (leer("luces.token") || "");
+    for (const luz of LUCES) {
+      if (cambioCuenta || ACCIONES.some(a => monkey(luz, a) !== porId(campo(luz, a)).value.trim())) {
+        localStorage.removeItem(claveOrden(luz));
+        mostrar(tarjetas.get(luz.id), "");
+      }
+    }
+    limpiarLecturas();
+    localStorage.setItem("luces.token", nuevoToken);
+    localStorage.setItem("luces.lecturas", nuevoToken && porId("usar-lecturas").checked ? "1" : "0");
     for (const luz of LUCES) for (const a of ACCIONES) {
       localStorage.setItem(clave(luz, a), porId(campo(luz, a)).value.trim());
     }
@@ -223,15 +349,25 @@ porId("form-ajustes").addEventListener("submit", e => {
     return;
   }
   cerrarAjustes();
+  consultarPanel();
   clearTimeout(avisoTemporal);
   porId("aviso").textContent = "Ajustes guardados";
   avisoTemporal = setTimeout(() => { porId("aviso").textContent = ""; }, 2400);
 });
-window.addEventListener("storage", () => {
+window.addEventListener("storage", e => {
+  if (e.key && !e.key.startsWith("luces.")) return;
+  if (!e.key || e.key === "luces.token" || e.key === "luces.lecturas") limpiarLecturas();
   if (ajustes.hidden) { aplicarTema(temaGuardado()); revisarConexion(); }
+});
+window.addEventListener("offline", limpiarLecturas);
+window.addEventListener("online", actualizarPanel);
+window.addEventListener("pageshow", actualizarPanel);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) actualizarPanel();
 });
 revisarConexion();
 if (location.hash === "#ajustes") verAjustes();
+else consultarPanel();
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).catch(() => {}));
 }

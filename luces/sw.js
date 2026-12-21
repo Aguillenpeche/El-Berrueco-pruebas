@@ -1,6 +1,6 @@
-const CACHE = "luces-v6";
+const CACHE = "luces-v7";
 const ARCHIVOS = [
-  "./", "./index.html", "./app.js?v=4", "./luces.css?v=6", "./estancias.webp",
+  "./", "./index.html", "./casa.js?v=7", "./app.js?v=7", "./luces.css?v=7", "./estancias.webp?v=7",
   "./manifest.webmanifest?v=6", "./simbolo.svg?v=6", "./manrope.woff2",
   "./icono-192.png?v=6", "./icono-512.png?v=6", "./icono-maskable.png?v=6", "./apple-touch-icon.png?v=6"
 ];
