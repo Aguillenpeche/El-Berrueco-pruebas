@@ -43,7 +43,7 @@ const lista = document.getElementById("lista");
 for (const luz of LUCES) {
   const s = document.createElement("section");
   s.className = "tarjeta";
-  s.innerHTML = `<h2></h2><p class="sub">Se enciende y apaga a través de Alexa.</p>
+  s.innerHTML = `<h2></h2>
     <div class="botones">
       <button class="accion on" data-accion="on">${ICONO_ON}Encender</button>
       <button class="accion off" data-accion="off">${ICONO_OFF}Apagar</button>
