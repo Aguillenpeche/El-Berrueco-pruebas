@@ -1,100 +1,142 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow">
-<meta name="referrer" content="no-referrer">
-<title>Luces · El Berrueco</title>
-<meta name="theme-color" content="#C27A12">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Luces">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./simbolo.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<style>
-@font-face{font-family:Manrope;src:url(./manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}
-:root{--acento:#C27A12;--acento-suave:#C27A1222;--fondo:#FBF7F0;--tarjeta:#FFFFFF;--texto:#1E1A16;--suave:#6F665C;--borde:#E8DFD2;--logo1:#1E1A16;--apagar:#3B352F}
-html[data-tema=blanco]{--fondo:#FFFFFF;--tarjeta:#FFFFFF;--borde:#E6E6E6}
-html[data-tema=noche]{--fondo:#15120F;--tarjeta:#221D18;--texto:#F2ECE4;--suave:#A99F93;--borde:#3A322A;--logo1:#F2ECE4;--apagar:#4A4139;--acento-suave:#C27A1233}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:Manrope,system-ui,sans-serif;background:var(--fondo);color:var(--texto);min-height:100dvh}
-header{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 12px) 18px 12px;background:var(--fondo);border-bottom:1px solid var(--borde);z-index:2}
-.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:21px;letter-spacing:-.01em}
-.logo img{width:26px;height:26px}
-.logo .uno{color:var(--logo1)}.logo .dos{color:var(--acento)}
-.icono-btn{background:none;border:0;color:var(--texto);padding:8px;border-radius:12px;cursor:pointer}
-.icono-btn svg{width:24px;height:24px;display:block}
-main{padding:20px 18px calc(env(safe-area-inset-bottom) + 28px);max-width:520px;margin:0 auto}
-.tarjeta+.tarjeta{margin-top:16px}
-.tarjeta{background:var(--tarjeta);border:1px solid var(--borde);border-radius:22px;padding:22px}
-.tarjeta h2{margin:0 0 16px;font-size:20px}
-.tarjeta p.sub{margin:0 0 18px;color:var(--suave);font-size:14px}
-.botones{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.accion{border:0;border-radius:18px;padding:26px 10px;font:700 18px Manrope,system-ui,sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;transition:transform .08s,opacity .2s}
-.accion:active{transform:scale(.97)}
-.accion svg{width:34px;height:34px}
-.accion.on{background:var(--acento);color:#fff}
-.accion.off{background:var(--apagar);color:#fff}
-.accion[disabled]{opacity:.55}
-.estado{min-height:20px;margin:14px 2px 0;font-size:14px;color:var(--suave);text-align:center}
-.estado.ok{color:var(--acento);font-weight:700}.estado.error{color:#B3261E;font-weight:700}
-.aviso{margin-top:16px;padding:14px 16px;border-radius:16px;background:var(--acento-suave);font-size:14px;line-height:1.45}
-.aviso button{margin-top:8px}
-dialog{border:0;border-radius:22px;padding:0;width:min(440px,92vw);background:var(--tarjeta);color:var(--texto)}
-dialog::backdrop{background:#0008}
-.dlg{padding:22px}
-.dlg h3{margin:0 0 16px;font-size:19px}
-label{display:block;font-size:13px;font-weight:700;color:var(--suave);margin:14px 0 6px}
-input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--borde);background:var(--fondo);color:var(--texto);font:500 16px Manrope,system-ui,sans-serif}
-.segmento{display:grid;grid-template-columns:repeat(4,1fr);background:var(--fondo);border:1px solid var(--borde);border-radius:12px;padding:3px}
-.segmento button{border:0;background:none;color:var(--texto);padding:9px 0;border-radius:9px;font:600 14px Manrope,system-ui,sans-serif;cursor:pointer}
-.segmento button[aria-pressed=true]{background:var(--acento);color:#fff}
-h4{margin:22px 0 0;font-size:15px}
-.nota{font-size:12.5px;color:var(--suave);margin:6px 0 0;line-height:1.4}
-.pie{display:flex;gap:10px;justify-content:flex-end;margin-top:22px}
-.btn{border:0;border-radius:12px;padding:11px 18px;font:700 15px Manrope,system-ui,sans-serif;cursor:pointer}
-.btn.prim{background:var(--acento);color:#fff}.btn.sec{background:var(--fondo);color:var(--texto);border:1px solid var(--borde)}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f6f5f2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Luces">
+  <title>Luces · El Berrueco</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./simbolo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="preload" href="./manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./estancias.webp" as="image">
+  <script>
+    (() => {
+      let tema = 'auto';
+      try { tema = localStorage.getItem('luces.tema') || tema; } catch {}
+      const real = tema === 'auto' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'noche' : 'claro') : tema;
+      document.documentElement.dataset.tema = real;
+      document.querySelector('meta[name="theme-color"]').content =
+        real === 'noche' ? '#111319' : real === 'blanco' ? '#ffffff' : '#f6f5f2';
+    })();
+  </script>
+  <link rel="stylesheet" href="./luces.css?v=4">
+  <script defer src="./app.js?v=4"></script>
 </head>
 <body>
-<header>
-  <div class="logo"><img src="./simbolo.svg" alt=""><span class="uno">El</span><span class="dos">Berrueco</span></div>
-  <button class="icono-btn" id="abrir-ajustes" aria-label="Ajustes">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
-  </button>
-</header>
+  <svg class="simbolos" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="bombilla" viewBox="0 0 24 24">
+      <path d="M9.5 18h5m-4 3h3M8.8 15.1c0-1.6-3.1-3.2-3.1-6.7a6.3 6.3 0 1 1 12.6 0c0 3.5-3.1 5.1-3.1 6.7Z"/>
+      <path d="M12 15v-4l-1.7-1.5M12 11l1.7-1.5"/>
+    </symbol>
+    <symbol id="apagada" viewBox="0 0 24 24">
+      <path d="M3 3l18 18M9.5 18h5m-4 3h3M6 6.2a6.3 6.3 0 0 0-.3 2.2c0 3.5 3.1 5.1 3.1 6.7h6.4M9.3 2.7a6.3 6.3 0 0 1 9 5.7c0 1.8-.8 3.1-1.6 4.2"/>
+    </symbol>
+    <symbol id="engranaje" viewBox="0 0 24 24">
+      <path d="M10 3.1a1.4 1.4 0 0 1 1.3-1h1.4a1.4 1.4 0 0 1 1.3 1l.5 1.7 1.9 1.1 1.7-.4a1.4 1.4 0 0 1 1.5.6l.9 1.6a1.4 1.4 0 0 1-.2 1.6l-1.2 1.3v2.8l1.2 1.3a1.4 1.4 0 0 1 .2 1.6l-.9 1.6a1.4 1.4 0 0 1-1.5.6l-1.7-.4-1.9 1.1-.5 1.7a1.4 1.4 0 0 1-1.3 1h-1.4a1.4 1.4 0 0 1-1.3-1l-.5-1.7-1.9-1.1-1.7.4a1.4 1.4 0 0 1-1.5-.6l-.9-1.6a1.4 1.4 0 0 1 .2-1.6l1.2-1.3v-2.8L3.7 9.3a1.4 1.4 0 0 1-.2-1.6l.9-1.6a1.4 1.4 0 0 1 1.5-.6l1.7.4 1.9-1.1Z"/>
+      <circle cx="12" cy="12" r="3.35"/>
+    </symbol>
+    <symbol id="flecha" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="enlace" viewBox="0 0 24 24">
+      <path d="m9.5 14.5 5-5M8 10l-3.5 3.5a4.25 4.25 0 0 0 6 6L14 16m-4-8 3.5-3.5a4.25 4.25 0 0 1 6 6L16 14"/>
+    </symbol>
+    <symbol id="ojo" viewBox="0 0 24 24">
+      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+      <circle cx="12" cy="12" r="3"/>
+    </symbol>
+    <symbol id="exterior" viewBox="0 0 24 24">
+      <path d="M2 11 12 3l10 8M5 10v10a1 1 0 0 0 1 1h4v-7h4v7h4a1 1 0 0 0 1-1V10"/>
+    </symbol>
+    <symbol id="salon" viewBox="0 0 24 24">
+      <path d="M5 11V7a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4M5 18v2m14-2v2M6.5 14h11v-1a2.25 2.25 0 1 1 4.5 0v3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-3a2.25 2.25 0 1 1 4.5 0Z"/>
+    </symbol>
+  </svg>
 
-<main>
-  <div id="lista"></div>
-  <div class="aviso" id="falta-token" hidden>
-    Para empezar, abre <b>Ajustes</b> y pega tu token de Voice Monkey. Se guarda solo en este dispositivo.<br>
-    <button class="btn prim" id="ir-ajustes">Abrir Ajustes</button>
-  </div>
-</main>
+  <main id="inicio" class="inicio">
+    <header class="cabecera">
+      <div class="identidad">
+        <span class="marca"><img src="./simbolo.svg" alt="" width="34" height="34"></span>
+        <div>
+          <div class="casa">El Berrueco</div>
+          <h1>Luces</h1>
+        </div>
+      </div>
+      <button type="button" class="redondo" id="abrir-ajustes" aria-label="Ajustes" title="Ajustes">
+        <svg aria-hidden="true"><use href="#engranaje"/></svg>
+      </button>
+    </header>
+    <div id="lista" class="lista"></div>
+    <button id="ir-ajustes" class="conexion" type="button" hidden>
+      <span class="simbolo-conexion"><svg aria-hidden="true"><use href="#enlace"/></svg></span>
+      <span class="detalle"><strong id="asunto"></strong><span id="ayuda"></span></span>
+      <svg class="avanzar" aria-hidden="true"><use href="#flecha"/></svg>
+    </button>
+    <p id="aviso" role="status" aria-live="polite"></p>
+    <noscript>Activa JavaScript para controlar las luces.</noscript>
+  </main>
 
-<dialog id="ajustes">
-  <form class="dlg" method="dialog" id="form-ajustes">
-    <h3>Ajustes</h3>
-    <label>Aspecto</label>
-    <div class="segmento" id="temas">
-      <button type="button" data-tema="auto">Auto</button>
-      <button type="button" data-tema="blanco">Blanco</button>
-      <button type="button" data-tema="claro">Claro</button>
-      <button type="button" data-tema="noche">Noche</button>
-    </div>
-    <label for="token">Token de Voice Monkey</label>
-    <input id="token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Pega aquí tu token">
-    <p class="nota">Se guarda solo en este dispositivo, nunca en el servidor.</p>
-    <div id="ids"></div>
-    <div class="pie">
-      <button class="btn sec" value="cancelar" formnovalidate>Cancelar</button>
-      <button class="btn prim" value="guardar" id="guardar">Guardar</button>
-    </div>
-  </form>
-</dialog>
+  <template id="zona">
+    <section class="tarjeta">
+      <div class="escena" aria-hidden="true"></div>
+      <h2></h2>
+      <p class="estado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="botones">
+        <button type="button" class="accion on" data-accion="on"><svg aria-hidden="true"><use href="#bombilla"/></svg>Encender</button>
+        <button type="button" class="accion off" data-accion="off"><svg aria-hidden="true"><use href="#apagada"/></svg>Apagar</button>
+      </div>
+    </section>
+  </template>
 
-<script src="./app.js"></script>
+  <main id="ajustes" class="ajustes" hidden>
+    <form id="form-ajustes" autocomplete="off">
+      <header class="barra">
+        <button type="button" id="cancelar">Cancelar</button>
+        <h1 tabindex="-1">Ajustes</h1>
+        <button type="submit" id="guardar">Guardar</button>
+      </header>
+      <div class="opciones">
+        <section class="grupo">
+          <h2>Aspecto</h2>
+          <div id="temas" role="group" aria-label="Aspecto">
+            <button type="button" data-tema="auto"><span></span>Auto</button>
+            <button type="button" data-tema="blanco"><span></span>Blanco</button>
+            <button type="button" data-tema="claro"><span></span>Claro</button>
+            <button type="button" data-tema="noche"><span></span>Noche</button>
+          </div>
+        </section>
+        <section class="grupo">
+          <h2><svg aria-hidden="true"><use href="#enlace"/></svg>Voice Monkey</h2>
+          <label for="token">Token de acceso</label>
+          <div class="clave">
+            <input id="token" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Pega aquí tu token" aria-describedby="privacidad">
+            <button type="button" id="ver" aria-label="Mostrar token" aria-pressed="false">
+              <svg aria-hidden="true"><use href="#ojo"/><path class="tachado" d="M3 3l18 18"/></svg>
+            </button>
+          </div>
+          <p class="nota" id="privacidad">Se guarda en este dispositivo y se usa para enviar las órdenes a Voice Monkey.</p>
+        </section>
+        <div id="ids"></div>
+        <p id="error-guardado" role="alert"></p>
+      </div>
+    </form>
+  </main>
+  <template id="configuracion">
+    <section class="grupo zona-ajustes">
+      <h2><svg aria-hidden="true"><use/></svg><span></span></h2>
+      <div class="campos">
+        <label>Monkey para encender
+          <input type="text" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="Sin configurar">
+        </label>
+        <label>Monkey para apagar
+          <input type="text" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="Sin configurar">
+        </label>
+      </div>
+    </section>
+  </template>
 </body>
 </html>
