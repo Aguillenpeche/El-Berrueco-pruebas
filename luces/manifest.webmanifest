@@ -1,0 +1,15 @@
+{
+  "name": "Luces · El Berrueco",
+  "short_name": "Luces",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FBF7F0",
+  "theme_color": "#C27A12",
+  "lang": "es",
+  "icons": [
+    { "src": "./icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icono-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "./icono-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
