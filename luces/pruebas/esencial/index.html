@@ -39,18 +39,81 @@ html:is(.blanco,.claro,.noche) :is(#apertura,#marca-inicial) {
   <link rel="preload" href="../../manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../simbolo.svg?v=6" as="image">
   <style>
-    #apertura{position:fixed;inset:0;z-index:90;display:grid;place-items:center;transition:opacity .24s ease;pointer-events:none}
-    #apertura img{width:116px;height:145px}
+    #apertura{position:fixed;inset:0;z-index:90;touch-action:manipulation;transition:opacity 235ms ease 50ms}
+    .inicio-marca{display:flex;align-items:center;justify-content:center;gap:clamp(13px,4vw,24px);height:var(--alto-inicial,100%);font:800 clamp(42px,12vw,67px)/1.12 Manrope,system-ui,sans-serif;letter-spacing:-.05em;transition:opacity 150ms ease}
+    .inicio-marca img{width:1.55em;height:1.934em}
     html.noche #apertura img{filter:brightness(0) invert(1)}
-    #apertura.salida{opacity:0}
-    @media(prefers-reduced-motion:reduce){#apertura{transition:none}}
+    #apertura.salida,#apertura.salida .inicio-marca{opacity:0}
+    #root :is(.marca,.portada h1){transition:opacity 190ms ease}
+    #root[inert] :is(.marca,.portada h1){opacity:0;transition:none}
+    #fallo{position:fixed;top:44%;width:100%;text-align:center}
+    #fallo a{color:inherit}
+    @media(prefers-reduced-motion:reduce){#apertura,.inicio-marca,#root :is(.marca,.portada h1){transition:none}}
   </style>
-  <script>window.inicioLuces=performance.now();window.aperturaLuces=setTimeout(()=>{if(!document.querySelector('#root header')){document.querySelector('#apertura').remove();document.getElementById('fallo').hidden=false}},8000)</script>
-  <link rel="stylesheet" href="./luces-HP3JJ5EJ.css">
+  <link rel="stylesheet" href="./luces-TSHG6VTA.css">
   <script defer src="../../casa.js?v=7"></script>
-  <script defer src="./luces-GP5TJMMN.js"></script>
+  <script defer src="./luces-C2CAJJ6B.js"></script>
 </head>
 <body>
-  <div id="apertura" aria-hidden="true"><img src="../../simbolo.svg?v=6" alt=""></div>
-  <div id="root"></div><p id="fallo" hidden>No se pudo abrir Luces. <a href="./">Volver a intentar</a></p>
+  <div id="color-estado" aria-hidden="true"></div>
+  <div id="apertura" aria-hidden="true"><div class="inicio-marca"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIyOS41IDE1LjQgMTAwLjIgMTI1Ij4KPGRlZnM+CjxnPgo8ZyBpZD0iZ2x5cGgtMC0wIj4KPHBhdGggZD0iTSAzLjA0Njg3NSAwIEwgMjEuNjM2NzE5IDAgTCAyMS42MzY3MTkgLTIuMzk4NDM4IEwgNS42OTkyMTkgLTIuMzk4NDM4IEwgNS42OTkyMTkgLTEzLjc3MzQzOCBMIDIwLjM3ODkwNiAtMTMuNzczNDM4IEwgMjAuMzc4OTA2IC0xNi4xNzE4NzUgTCA1LjY5OTIxOSAtMTYuMTcxODc1IEwgNS42OTkyMTkgLTI2Ljg4MjgxMiBMIDIxLjYzNjcxOSAtMjYuODgyODEyIEwgMjEuNjM2NzE5IC0yOS4yODEyNSBMIDMuMDQ2ODc1IC0yOS4yODEyNSBaIE0gMy4wNDY4NzUgMCAiLz4KPC9nPgo8ZyBpZD0iZ2x5cGgtMS0wIj4KPHBhdGggZD0iTSAzLjA0Njg3NSAwIEwgMjAuMTQwNjI1IDAgTCAyMC4xNDA2MjUgLTIuMzk4NDM4IEwgNS43MTg3NSAtMi4zOTg0MzggTCA1LjcxODc1IC0yOS4yODEyNSBMIDMuMDQ2ODc1IC0yOS4yODEyNSBaIE0gMy4wNDY4NzUgMCAiLz4KPC9nPgo8ZyBpZD0iZ2x5cGgtMi0wIj4KPHBhdGggZD0iTSAxLjg4NjcxOSAwIEwgMTQuOTUzMTI1IDAgQyAyMS40NTcwMzEgMCAyNS4xMzI4MTIgLTMuNDE3OTY5IDI1LjEzMjgxMiAtOC4yNzM0MzggQyAyNS4xMzI4MTIgLTEyLjQxNzk2OSAyMi4zMjQyMTkgLTE1LjA5Mzc1IDE4LjY2Nzk2OSAtMTUuMzI4MTI1IEwgMTguNjY3OTY5IC0xNS4zNjcxODggQyAyMS45Njg3NSAtMTYuMDkzNzUgMjQuMTEzMjgxIC0xOC40NzI2NTYgMjQuMTEzMjgxIC0yMS44NTE1NjIgQyAyNC4xMTMyODEgLTI2LjIzNDM3NSAyMC41NzQyMTkgLTI5LjI4MTI1IDE0LjA3MDMxMiAtMjkuMjgxMjUgTCAxLjg4NjcxOSAtMjkuMjgxMjUgWiBNIDguNzg1MTU2IC01LjQyMTg3NSBMIDguNzg1MTU2IC0xMi4yNDIxODggTCAxMy44MzU5MzggLTEyLjI0MjE4OCBDIDE2LjM3MTA5NCAtMTIuMjQyMTg4IDE3LjkyMTg3NSAtMTAuOTA2MjUgMTcuOTIxODc1IC04Ljc4NTE1NiBDIDE3LjkyMTg3NSAtNi42Nzk2ODggMTYuMzQ3NjU2IC01LjQyMTg3NSAxMy43OTI5NjkgLTUuNDIxODc1IFogTSA4Ljc4NTE1NiAtMTcuMzkwNjI1IEwgOC43ODUxNTYgLTIzLjg1NTQ2OSBMIDEzLjQwMjM0NCAtMjMuODU1NDY5IEMgMTUuNjYwMTU2IC0yMy44NTU0NjkgMTcuMDU4NTk0IC0yMi41OTc2NTYgMTcuMDU4NTk0IC0yMC42MzI4MTIgQyAxNy4wNTg1OTQgLTE4LjY0ODQzOCAxNS42NjAxNTYgLTE3LjM5MDYyNSAxMy40MDIzNDQgLTE3LjM5MDYyNSBaIE0gOC43ODUxNTYgLTE3LjM5MDYyNSAiLz4KPC9nPgo8ZyBpZD0iZ2x5cGgtMi0xIj4KPHBhdGggZD0iTSAxLjg4NjcxOSAwIEwgMjMuNjk5MjE5IDAgTCAyMy42OTkyMTkgLTYuMDExNzE5IEwgOC45NjA5MzggLTYuMDExNzE5IEwgOC45NjA5MzggLTExLjc4OTA2MiBMIDIyLjU3ODEyNSAtMTEuNzg5MDYyIEwgMjIuNTc4MTI1IC0xNy42MjUgTCA4Ljk2MDkzOCAtMTcuNjI1IEwgOC45NjA5MzggLTIzLjI2NTYyNSBMIDIzLjY5OTIxOSAtMjMuMjY1NjI1IEwgMjMuNjk5MjE5IC0yOS4yODEyNSBMIDEuODg2NzE5IC0yOS4yODEyNSBaIE0gMS44ODY3MTkgMCAiLz4KPC9nPgo8ZyBpZD0iZ2x5cGgtMi0yIj4KPHBhdGggZD0iTSAxNS4wOTM3NSAwLjQ3MjY1NiBDIDIyLjI0NjA5NCAwLjQ3MjY1NiAyNy40MzM1OTQgLTMuOTEwMTU2IDI4LjMxNjQwNiAtMTAuNjMyODEyIEwgMjEuMjAzMTI1IC0xMC42MzI4MTIgQyAyMC41NzQyMTkgLTcuNTI3MzQ0IDE4LjM1NTQ2OSAtNS42OTkyMTkgMTUuMjEwOTM4IC01LjY5OTIxOSBDIDEwLjY5MTQwNiAtNS42OTkyMTkgOC4xMzY3MTkgLTkuMDU4NTk0IDguMTM2NzE5IC0xNC42MjEwOTQgQyA4LjEzNjcxOSAtMjAuMTk5MjE5IDEwLjcxMDkzOCAtMjMuNTgyMDMxIDE1LjIxMDkzOCAtMjMuNTgyMDMxIEMgMTguMzU1NDY5IC0yMy41ODIwMzEgMjAuNTkzNzUgLTIxLjczNDM3NSAyMS4xODM1OTQgLTE4LjYwOTM3NSBMIDI4LjMxNjQwNiAtMTguNjA5Mzc1IEMgMjcuNDUzMTI1IC0yNS4zMjgxMjUgMjIuMjQ2MDk0IC0yOS43NSAxNS4wOTM3NSAtMjkuNzUgQyA3LjA1NDY4OCAtMjkuNzUgMS4wMjM0MzggLTI0LjE5MTQwNiAxLjAyMzQzOCAtMTQuNjIxMDk0IEMgMS4wMjM0MzggLTUuMTI4OTA2IDcuMDU0Njg4IDAuNDcyNjU2IDE1LjA5Mzc1IDAuNDcyNjU2IFogTSAxNS4wOTM3NSAwLjQ3MjY1NiAiLz4KPC9nPgo8ZyBpZD0iZ2x5cGgtMy0wIj4KPHBhdGggZD0iTSAxLjg4NjcxOSAwIEwgOC45NjA5MzggMCBMIDguOTYwOTM4IC05LjcyNjU2MiBMIDEzLjUxOTUzMSAtOS43MjY1NjIgTCAxOC4yOTY4NzUgMCBMIDI1Ljc2MTcxOSAwIEwgMjAuMTQwNjI1IC0xMS4xNjAxNTYgQyAyMy4yMDcwMzEgLTEyLjc1MzkwNiAyNC45OTYwOTQgLTE1LjYyMTA5NCAyNC45OTYwOTQgLTE5LjM3NSBDIDI0Ljk5NjA5NCAtMjUuNDQ5MjE5IDIwLjczMDQ2OSAtMjkuMjgxMjUgMTMuOTUzMTI1IC0yOS4yODEyNSBMIDEuODg2NzE5IC0yOS4yODEyNSBaIE0gOC45NjA5MzggLTE1LjI4OTA2MiBMIDguOTYwOTM4IC0yMy40ODQzNzUgTCAxMy40NjA5MzggLTIzLjQ4NDM3NSBDIDE2LjMwODU5NCAtMjMuNDg0Mzc1IDE4LjA3ODEyNSAtMjEuODcxMDk0IDE4LjA3ODEyNSAtMTkuMzc1IEMgMTguMDc4MTI1IC0xNi44OTg0MzggMTYuMzA4NTk0IC0xNS4yODkwNjIgMTMuNDgwNDY5IC0xNS4yODkwNjIgWiBNIDguOTYwOTM4IC0xNS4yODkwNjIgIi8+CjwvZz4KPGcgaWQ9ImdseXBoLTMtMSI+CjxwYXRoIGQ9Ik0gMTQuMTg3NSAwLjQ3MjY1NiBDIDIxLjYzNjcxOSAwLjQ3MjY1NiAyNi41MDc4MTIgLTMuODMyMDMxIDI2LjUwNzgxMiAtMTAuMjk2ODc1IEwgMjYuNTA3ODEyIC0yOS4yODEyNSBMIDE5LjYxMzI4MSAtMjkuMjgxMjUgTCAxOS42MTMyODEgLTEwLjg2NzE4OCBDIDE5LjYxMzI4MSAtNy43NjE3MTkgMTcuNDQ5MjE5IC01LjU0Mjk2OSAxNC4xODc1IC01LjU0Mjk2OSBDIDEwLjk0NTMxMiAtNS41NDI5NjkgOC43NDYwOTQgLTcuNzgxMjUgOC43NDYwOTQgLTEwLjg2NzE4OCBMIDguNzQ2MDk0IC0yOS4yODEyNSBMIDEuODQ3NjU2IC0yOS4yODEyNSBMIDEuODQ3NjU2IC0xMC4yOTY4NzUgQyAxLjg0NzY1NiAtMy44MzIwMzEgNi42OTkyMTkgMC40NzI2NTYgMTQuMTg3NSAwLjQ3MjY1NiBaIE0gMTQuMTg3NSAwLjQ3MjY1NiAiLz4KPC9nPgo8ZyBpZD0iZ2x5cGgtMy0yIj4KPHBhdGggZD0iTSAxNS4wMzEyNSAwLjQ3MjY1NiBDIDIyLjkzMzU5NCAwLjQ3MjY1NiAyOS4wMjM0MzggLTUuMDg5ODQ0IDI5LjAyMzQzOCAtMTQuNjIxMDk0IEMgMjkuMDIzNDM4IC0yNC4xNzE4NzUgMjIuOTMzNTk0IC0yOS43NSAxNS4wMzEyNSAtMjkuNzUgQyA3LjA5Mzc1IC0yOS43NSAxLjAyMzQzOCAtMjQuMTcxODc1IDEuMDIzNDM4IC0xNC42MjEwOTQgQyAxLjAyMzQzOCAtNS4xMjg5MDYgNy4wOTM3NSAwLjQ3MjY1NiAxNS4wMzEyNSAwLjQ3MjY1NiBaIE0gMTUuMDMxMjUgLTUuNjk5MjE5IEMgMTAuODI4MTI1IC01LjY5OTIxOSA4LjEzNjcxOSAtOC45NjA5MzggOC4xMzY3MTkgLTE0LjYyMTA5NCBDIDguMTM2NzE5IC0yMC4zMDA3ODEgMTAuODI4MTI1IC0yMy41ODIwMzEgMTUuMDMxMjUgLTIzLjU4MjAzMSBDIDE5LjIxODc1IC0yMy41ODIwMzEgMjEuOTEwMTU2IC0yMC4zMDA3ODEgMjEuOTEwMTU2IC0xNC42MjEwOTQgQyAyMS45MTAxNTYgLTguOTYwOTM4IDE5LjIxODc1IC01LjY5OTIxOSAxNS4wMzEyNSAtNS42OTkyMTkgWiBNIDE1LjAzMTI1IC01LjY5OTIxOSAiLz4KPC9nPgo8ZyBpZD0iZ2x5cGgtNC0wIj4KPHBhdGggZD0iTSA1LjEyODkwNiAwLjM3NSBDIDcuMTcxODc1IDAuMzc1IDguODI0MjE5IC0xLjI3NzM0NCA4LjgyNDIxOSAtMy4zMzk4NDQgQyA4LjgyNDIxOSAtNS4zODI4MTIgNy4xNzE4NzUgLTcuMDM1MTU2IDUuMTI4OTA2IC03LjAzNTE1NiBDIDMuMDg1OTM4IC03LjAzNTE1NiAxLjQzMzU5NCAtNS4zODI4MTIgMS40MzM1OTQgLTMuMzM5ODQ0IEMgMS40MzM1OTQgLTEuMjc3MzQ0IDMuMDg1OTM4IDAuMzc1IDUuMTI4OTA2IDAuMzc1IFogTSA1LjEyODkwNiAwLjM3NSAiLz4KPC9nPgo8L2c+CjxjbGlwUGF0aCBpZD0iY2xpcC0wIj4KPHBhdGggY2xpcC1ydWxlPSJub256ZXJvIiBkPSJNIDAgMCBMIDE1NS45MDYyNSAwIEwgMTU1LjkwNjI1IDE1NS45MDYyNSBMIDAgMTU1LjkwNjI1IFogTSAwIDAgIi8+CjwvY2xpcFBhdGg+CjxjbGlwUGF0aCBpZD0iY2xpcC0xIj4KPHBhdGggY2xpcC1ydWxlPSJub256ZXJvIiBkPSJNIDAgMCBMIDE1NS45MDYyNSAwIEwgMTU1LjkwNjI1IDE1NS45MDYyNSBMIDAgMTU1LjkwNjI1IFogTSAwIDAgIi8+CjwvY2xpcFBhdGg+CjwvZGVmcz4KPGcgZmlsbD0icmdiKDU0LjExOTg3MyUsIDU0LjExOTg3MyUsIDU0LjExOTg3MyUpIiBmaWxsLW9wYWNpdHk9IjEiPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0wLTAiIHg9IjI4LjkxMDE1NSIgeT0iNDQuOTk5OTk4Ii8+CjwvZz4KPGcgZmlsbD0icmdiKDU0LjExOTg3MyUsIDU0LjExOTg3MyUsIDU0LjExOTg3MyUpIiBmaWxsLW9wYWNpdHk9IjEiPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0xLTAiIHg9IjUxLjE1Mzk4OSIgeT0iNDQuOTk5OTk4Ii8+CjwvZz4KPGcgZmlsbD0icmdiKDYuNjY5NjE3JSwgNi42Njk2MTclLCA2LjY2OTYxNyUpIiBmaWxsLW9wYWNpdHk9IjEiPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0yLTAiIHg9IjI4LjkxMDE1NSIgeT0iNzYuNDk5OTk3Ii8+CjwvZz4KPGcgZmlsbD0icmdiKDYuNjY5NjE3JSwgNi42Njk2MTclLCA2LjY2OTYxNyUpIiBmaWxsLW9wYWNpdHk9IjEiPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0yLTEiIHg9IjUzLjMzNTY4IiB5PSI3Ni40OTk5OTciLz4KPC9nPgo8ZyBmaWxsPSJyZ2IoNi42Njk2MTclLCA2LjY2OTYxNyUsIDYuNjY5NjE3JSkiIGZpbGwtb3BhY2l0eT0iMSI+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTMtMCIgeD0iMjguOTEwMTU1IiB5PSIxMDcuOTk5OTk2Ii8+CjwvZz4KPGcgZmlsbD0icmdiKDYuNjY5NjE3JSwgNi42Njk2MTclLCA2LjY2OTYxNyUpIiBmaWxsLW9wYWNpdHk9IjEiPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC0zLTAiIHg9IjUzLjc2Nzk2OSIgeT0iMTA3Ljk5OTk5NiIvPgo8L2c+CjxnIGZpbGw9InJnYig2LjY2OTYxNyUsIDYuNjY5NjE3JSwgNi42Njk2MTclKSIgZmlsbC1vcGFjaXR5PSIxIj4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMy0xIiB4PSI3OC42MjU3ODIiIHk9IjEwNy45OTk5OTYiLz4KPC9nPgo8ZyBmaWxsPSJyZ2IoNi42Njk2MTclLCA2LjY2OTYxNyUsIDYuNjY5NjE3JSkiIGZpbGwtb3BhY2l0eT0iMSI+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTItMSIgeD0iMTA1LjM2OTk0OSIgeT0iMTA3Ljk5OTk5NiIvPgo8L2c+CjxnIGZpbGw9InJnYig2LjY2OTYxNyUsIDYuNjY5NjE3JSwgNi42Njk2MTclKSIgZmlsbC1vcGFjaXR5PSIxIj4KPHVzZSB4bGluazpocmVmPSIjZ2x5cGgtMi0yIiB4PSIyOC45MTAxNTUiIHk9IjEzOS40OTk5OTQiLz4KPC9nPgo8ZyBmaWxsPSJyZ2IoNi42Njk2MTclLCA2LjY2OTYxNyUsIDYuNjY5NjE3JSkiIGZpbGwtb3BhY2l0eT0iMSI+Cjx1c2UgeGxpbms6aHJlZj0iI2dseXBoLTMtMiIgeD0iNTYuNTc3ODQ4IiB5PSIxMzkuNDk5OTk0Ii8+CjwvZz4KPGcgZmlsbD0icmdiKDY5LjAxODU1NSUsIDU0LjExOTg3MyUsIDI5LjAxOTE2NSUpIiBmaWxsLW9wYWNpdHk9IjEiPgo8dXNlIHhsaW5rOmhyZWY9IiNnbHlwaC00LTAiIHg9IjgzLjI0OTk5NyIgeT0iMTM5LjQ5OTk5NCIvPgo8L2c+Cjwvc3ZnPgo=" alt=""><span>Luces</span></div></div>
+  <div id="root" inert></div><p id="fallo" hidden>No se pudo abrir Luces. <a href="./">Volver a intentar</a></p>
+  <script>// Antes de React. El alto inicial no cambia cuando Safari recoge sus barras.
+(() => {
+  const portada = document.getElementById('apertura')
+  const raiz = document.getElementById('root')
+  const error = document.getElementById('fallo')
+  const reducir = matchMedia('(prefers-reduced-motion: reduce)')
+  let inicio, lista, espera, seguridad, saliendo = false
+  requestAnimationFrame(() => {
+    inicio = performance.now()
+    portada.style.setProperty('--alto-inicial', portada.offsetHeight + 'px')
+    if (lista) programar()
+  })
+  const fallo = setTimeout(() => {
+    if (lista) return
+    portada.remove()
+    error.hidden = false
+  }, 8000)
+  function retirar() {
+    if (!lista) return
+    clearTimeout(seguridad)
+    clearTimeout(espera)
+    portada.remove()
+    raiz.inert = false
+    const avisar = lista
+    lista = null
+    avisar()
+  }
+  function salir() {
+    if (!lista || saliendo) return
+    saliendo = true
+    document.removeEventListener('keydown', adelantar, true)
+    portada.removeEventListener('click', adelantar)
+    if (reducir.matches || document.hidden || !portada.isConnected) return retirar()
+    portada.addEventListener('transitionend', evento => {
+      if (evento.target === portada && evento.propertyName === 'opacity') retirar()
+    })
+    seguridad = setTimeout(retirar, 390)
+    portada.classList.add('salida')
+  }
+  function adelantar(e) {
+    if (e.type === 'keydown' && (e.altKey || e.ctrlKey || e.metaKey || e.repeat)) return
+    e.preventDefault()
+    salir()
+  }
+  function programar() {
+    espera = setTimeout(salir, Math.max(0, 800 - (performance.now() - inicio)))
+  }
+  window.presentarLuces = avisar => {
+    clearTimeout(fallo)
+    error.hidden = true
+    lista = avisar
+    if (!portada.isConnected || reducir.matches || document.hidden) return salir()
+    document.addEventListener('keydown', adelantar, true)
+    portada.addEventListener('click', adelantar)
+    if (inicio !== undefined) programar()
+  }
+})()
+</script>
 </body></html>
