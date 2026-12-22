@@ -1,0 +1,17 @@
+.color-estado-dialogo { display: none; }
+@supports (-webkit-touch-callout: none) and (-webkit-background-clip: text) {
+  @media (display-mode: standalone) {
+    .color-estado-dialogo,
+    #color-estado {
+      display: block;
+      position: fixed;
+      inset: 0 0 auto;
+      height: 12px;
+      z-index: 22;
+      pointer-events: none;
+      background-color: var(--cielo, #fff);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+  }
+}

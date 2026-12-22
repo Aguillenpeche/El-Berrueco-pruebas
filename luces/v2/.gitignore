@@ -1,0 +1,8 @@
+.netlify/
+node_modules/
+public/
+index.html
+luces-*.js
+luces-*.css
+version.json
+sw.js

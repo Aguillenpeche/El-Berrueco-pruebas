@@ -1,0 +1,112 @@
+.indice-link,
+.day-option {
+  min-height: 44px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+  background: none;
+  color: var(--ink);
+  font: 610 16px/1.4 var(--fu);
+  border: 0;
+  text-align: left;
+}
+.indice-link .ico:last-child,
+.day-option .ico {
+  margin-left: auto;
+  color: var(--app);
+  width: 17px;
+}
+.version {
+  text-align: center;
+}
+.version > .ico {
+  display: block;
+  margin: 4px auto 16px;
+  border-radius: 50%;
+  width: 52px;
+  height: 52px;
+  padding: 12px;
+  background: var(--tint);
+  color: var(--app);
+}
+.version strong {
+  font: 800 21px/1.2 var(--fu);
+}
+.version p {
+  margin: 10px 0 20px;
+  color: var(--soft);
+}
+#calendario-form {
+  display: grid;
+  gap: 7px;
+  margin: 0 0 14px;
+  font-weight: 700;
+}
+.selector-dia {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 64px;
+  gap: 10px;
+}
+.selector-dia button {
+  min-height: 46px;
+}
+.campo-fecha {
+  position: relative;
+  display: grid;
+  min-width: 0;
+}
+#pickday,
+.fecha-visible {
+  grid-area: 1/1;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 16px;
+  min-height: 46px;
+}
+#pickday {
+  opacity: 0;
+  z-index: 2;
+  width: 100%;
+  cursor: pointer;
+}
+#pickday::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  cursor: pointer;
+}
+.fecha-visible {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  gap: 5px;
+  pointer-events: none;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+#pickday:focus-visible + .fecha-visible {
+  outline: 2px solid var(--app);
+}
+.dias-calendario .day-option {
+  border-top: 1px solid var(--line);
+  padding: 12px 6px;
+}
+.day-option small {
+  display: block;
+  color: var(--soft);
+  font-size: 14px;
+  margin-top: 3px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.dias-calendario .btn.full {
+  margin-top: 14px;
+  flex-shrink: 0;
+}
+[data-dialogo='copias'] .acciones-copias {
+  margin-top: 12px;
+}

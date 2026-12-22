@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es" class="blanco">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fff3df">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Luces">
+  @@ARRANQUE@@
+  <script>
+    (() => {
+      let tema = 'auto';
+      try {
+        const cfg = JSON.parse(localStorage.getItem('el-berrueco.luces.v2:config') || 'null');
+        tema = cfg?.prefs?.fondo || localStorage.getItem('luces.tema') || 'auto';
+      } catch {}
+      const fondo = ['claro','noche','blanco'].includes(tema) ? tema :
+        matchMedia('(prefers-color-scheme: dark)').matches ? 'noche' : 'blanco';
+      const root = document.documentElement;
+      root.className = root.dataset.tema = fondo;
+      document.querySelector('meta[name=color-scheme]').content = fondo === 'noche' ? 'dark' : 'light';
+      document.querySelector('meta[name=theme-color]').content =
+        getComputedStyle(root).getPropertyValue('--cielo').trim();
+    })();
+  </script>
+  <title>Luces · El Berrueco</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icono-192.png?v=6">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=6">
+  <link rel="preload" href="./manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./simbolo.svg?v=6" as="image">
+  <style>
+    #apertura{position:fixed;inset:0;z-index:90;touch-action:manipulation;transition:opacity 235ms ease 50ms}
+    .inicio-marca{display:flex;align-items:center;justify-content:center;gap:clamp(13px,4vw,24px);height:var(--alto-inicial,100%);font:800 clamp(42px,12vw,67px)/1.12 Manrope,system-ui,sans-serif;letter-spacing:-.05em;transition:opacity 150ms ease}
+    .inicio-marca img{width:1.55em;height:1.934em}
+    html.noche #apertura img{filter:brightness(0) invert(1)}
+    #apertura.salida,#apertura.salida .inicio-marca{opacity:0}
+    #root :is(.marca,.portada h1){transition:opacity 190ms ease}
+    #root[inert] :is(.marca,.portada h1){opacity:0;transition:none}
+    #fallo{position:fixed;top:44%;width:100%;text-align:center}
+    #fallo a{color:inherit}
+    @media(prefers-reduced-motion:reduce){#apertura,.inicio-marca,#root :is(.marca,.portada h1){transition:none}}
+  </style>
+  <link rel="stylesheet" href="./@@CSS@@">
+  <script defer src="./casa.js?v=7"></script>
+  <script defer src="./@@JS@@"></script>
+</head>
+<body>
+  <div id="color-estado" aria-hidden="true"></div>
+  <div id="apertura" aria-hidden="true"><div class="inicio-marca"><img src="@@SIMBOLO@@" alt=""><span>Luces</span></div></div>
+  <div id="root" inert></div><p id="fallo" hidden>No se pudo abrir Luces. <a href="./">Volver a intentar</a></p>
+  <script>@@INICIO@@</script>
+</body></html>
